@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="src/styles.css" />
+  <meta name="description" content="Generate customizable QR codes (PNG/JPG) using goqr.me API (api.qrserver.com)." />
+</head>
+<body>
+  <header>
+    <h1>QR Code Generator</h1>
+    <p class="subtitle">Generate and download customizable QR codes (PNG / JPG).</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="generator-heading">
+      <h2 id="generator-heading">QR Details</h2>
+      <form id="qrForm" novalidate>
+        <div class="field">
+          <label for="data">Content (text / URL / anything)</label>
+          <textarea id="data" name="data" rows="4" placeholder="Enter text, URL, or any data" required></textarea>
+          <small class="hint">Max practical size depends on error correction & size.</small>
+          <div class="error" data-error-for="data"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="size">Size (px)</label>
+            <input type="number" id="size" name="size" min="100" max="1000" value="300" required />
+            <small class="hint">Square dimension (100–1000).</small>
+          </div>
+          <div class="field">
+            <label for="margin">Margin</label>
+            <input type="number" id="margin" name="margin" min="0" max="50" value="4" />
+            <small class="hint">Quiet zone (modules).</small>
+          </div>
+          <div class="field">
+            <label for="ecc">Error Correction</label>
+            <select id="ecc" name="ecc">
+              <option value="L">L (7%)</option>
+              <option value="M" selected>M (15%)</option>
+              <option value="Q">Q (25%)</option>
+              <option value="H">H (30%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="darkColor">Dark Color</label>
+            <input type="color" id="darkColor" name="darkColor" value="#000000" />
+          </div>
+          <div class="field">
+            <label for="lightColor">Light Color</label>
+            <input type="color" id="lightColor" name="lightColor" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label for="format">Format</label>
+            <select id="format" name="format">
+              <option value="png" selected>PNG</option>
+              <option value="jpg">JPG</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="generateBtn">Generate QR</button>
+          <button type="button" id="downloadBtn" disabled>Download</button>
+          <button type="button" id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Preview</h2>
+      <div id="previewWrapper" class="preview-wrapper">
+        <div id="placeholder" class="placeholder">Your QR code will appear here.</div>
+        <img id="qrImage" alt="Generated QR code" hidden />
+        <div id="loading" class="loading" hidden>Generating…</div>
+        <div id="errorBox" class="error-box" hidden></div>
+      </div>
+      <!-- API Query debug section removed as per request -->
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with <span aria-label="love" role="img">❤️</span> by Rutul Patel</p>
+  </footer>
+
+  <script src="src/app.js" type="module"></script>
+</body>
+</html>
